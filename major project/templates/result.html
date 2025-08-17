@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Result</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .result-box {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .result-box h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .safe {
+      color: green;
+    }
+
+    .phishing {
+      color: red;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #007bff;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="result-box">
+    <h2>URL Scanned:</h2>
+    <p><strong>{{ link }}</strong></p>
+    {% if pred %}
+      <h2 class="phishing">⚠️ This is likely a Phishing Website</h2>
+    {% else %}
+      <h2 class="safe">✅ This is likely a Safe Website</h2>
+    {% endif %}
+    <a href="/">🔙 Check Another URL</a>
+  </div>
+</body>
+</html>
